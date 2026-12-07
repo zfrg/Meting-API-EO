@@ -205,6 +205,12 @@ async function handleMetingRequest (req, res) {
             ? await meting.url(id, br)
             : await meting[METING_METHODS[type]](id)
           data = JSON.parse(rawResponse)
+          if (server === 'netease' && type === 'url' && !data?.url) {
+            data = {
+              ...data,
+              url: `https://music.163.com/song/media/outer/url?id=${encodeURIComponent(id)}.mp3`
+            }
+          }
         }
 
         // 酷狗音乐：当遇到 VIP 版权歌曲返回空直链时，自动提取 60s 试听切片兜底

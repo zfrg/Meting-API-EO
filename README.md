@@ -104,8 +104,8 @@ edgeone pages deploy
 
 ## 常见问题与避坑指南
 
-- **海外节点或开启代理后报 `Audio Not Found` / 播放器提示 `An audio error has occurred`**：
-  如果在 EdgeOne Pages 选择了「全球可用区（含中国大陆）」，海外或代理请求默认会被就近调度到海外云函数地域（如新加坡 `ap-singapore`），而网易云/QQ音乐上游接口会拦截海外服务器 IP。可在 EdgeOne 控制台**关闭海外云函数地域**，仅保留中国大陆云函数地域回源上游接口即可恢复正常。
+- **网易云歌曲返回 `Audio Not Found` 或播放器无法播放**：
+  网易云直链解析没有返回音频地址时，接口会回退到网易云官方外链；外链仍受歌曲版权和平台可用性限制。如果在 EdgeOne Pages 选择了「全球可用区（含中国大陆）」，海外或代理请求还可能被就近调度到海外云函数地域（如新加坡 `ap-singapore`），而网易云/QQ音乐上游接口会拦截海外服务器 IP。可在 EdgeOne 控制台**关闭海外云函数地域**，仅保留中国大陆云函数地域回源上游接口。
 - **验证环境变量是否生效**：
   部署后直接访问 `/health` 或 `/api/health`，可查看脱敏后的配置状态（如 `authEnabled`、`corsRestricted`、`defaultBr`、各平台 Cookie 是否已加载）以及当前实例 LRU 缓存条目数（不会泄露任何密钥或 Cookie 明文）。
 
